@@ -35,9 +35,17 @@ for metric, length in [('MSE', 168), ('MSE', 336), ('MAE', 336)]:
 
     # one of the five runs left out
     w_four_runs = []
+    w_four_runs_average = []
+    w_four_runs_best = []
     for run in runs:
         local_four = components(data[data['run'] != run], keys, metric)
         w_four_runs.append(first_change(overall(local_four, by).loc[length])[2])
+
+        # the same with relative local scores
+        average_four = local_four['mean'].groupby(task).transform('mean')
+        best_four = local_four['mean'].groupby(task).transform('min')
+        w_four_runs_average.append(first_change(overall(local_four.div(average_four, axis=0), by).loc[length])[2])
+        w_four_runs_best.append(first_change(overall(local_four.div(best_four, axis=0), by).loc[length])[2])
 
     # ETTh1: its share in the standard deviation of the first model, and the result without it
     std_per_dataset = local['std'].loc[first, length].groupby('dataset').mean()
@@ -55,6 +63,10 @@ for metric, length in [('MSE', 168), ('MSE', 336), ('MAE', 336)]:
         'relative_best': w_best,
         'one_run_out_min': min(w_four_runs),
         'one_run_out_max': max(w_four_runs),
+        'one_run_out_average_min': min(w_four_runs_average),
+        'one_run_out_average_max': max(w_four_runs_average),
+        'one_run_out_best_min': min(w_four_runs_best),
+        'one_run_out_best_max': max(w_four_runs_best),
         'etth1_std_share': etth1_share,
         'without_etth1': w_without,
         'without_etth1_second': second_without,
@@ -66,6 +78,10 @@ result.to_csv('analysis/mostart_robustness.csv', index=False)
 print('---Thresholds w----')
 print(round(result[['metric', 'input_length', 'first', 'second', 'original', 'relative_average',
                     'relative_best', 'one_run_out_min', 'one_run_out_max']], 3))
+
+print('---One run left out, relative scores----')
+print(round(result[['metric', 'input_length', 'one_run_out_average_min', 'one_run_out_average_max',
+                    'one_run_out_best_min', 'one_run_out_best_max']], 3))
 
 print('---ETTh1----')
 print(round(result[['metric', 'input_length', 'first', 'etth1_std_share', 'without_etth1',
