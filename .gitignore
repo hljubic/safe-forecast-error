@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+
+# cloned repositories with the training runs
+input-sequence-length-ltsf/
+measuring-deep-learning-performance/
