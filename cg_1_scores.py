@@ -43,7 +43,7 @@ for metric in ['MSE', 'MAE']:
     print(round(scores, 4))
     print('---' + metric + ' ranks----')
     print(ranks)
-    scores.to_csv('analysis/c06_scores_' + metric + '.csv')
+    scores.to_csv('analysis/cg_scores_' + metric + '.csv')
 
     # relative local scores: TSMixer stays first if the threshold is above 1
     average_error = local['mean'].groupby(task).transform('mean')

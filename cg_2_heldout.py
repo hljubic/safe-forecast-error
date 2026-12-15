@@ -88,7 +88,7 @@ print('ties:', ties)
 result = pd.DataFrame(result)
 result = result.groupby(['metric', 'criterion', 'R_sel'], sort=False).mean().reset_index()
 result['etth2_336_share'] = 100 * result['max_error_etth2_336'] / 20 / result['max_error']
-result.to_csv('analysis/c06_heldout.csv', index=False)
+result.to_csv('analysis/cg_heldout.csv', index=False)
 
 for r_sel in [5, 10, 20]:
     table = result[result['R_sel'] == r_sel].set_index(['metric', 'criterion'])
