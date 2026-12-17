@@ -29,6 +29,7 @@ safe_score([0.08, 0.09, 0.10, 0.11, 0.12], alpha=0.5, beta=0.5)   # 0.1179
 | `mostart_5_std_and_maxdev.py` | relationship between standard deviation and maximum deviation with five runs |
 | `cg_1_scores.py` | Table 8, scores with 100 runs |
 | `cg_2_heldout.py` | Table 9, model selection checked on held-out runs |
+| `other_forms.py` | Table 10, the main results with four forms of the local score |
 | `analysis/` | results of the scripts as CSV files |
 
 ## Running
@@ -41,7 +42,7 @@ git clone https://github.com/kevincoakley/measuring-deep-learning-performance
 git -C measuring-deep-learning-performance checkout 77aa675c
 ```
 
-The first repository contains the 3,600 runs of our conference study (`mostart_*.py`). The second contains the runs published by Coakley and Gundersen, of which 8,000 are used (`cg_*.py`). Then, for example:
+The first repository contains the 3,600 runs of our conference study (`mostart_*.py`). The second contains the runs published by Coakley and Gundersen, of which 8,000 are used (`cg_*.py`). `other_forms.py` uses both. Then, for example:
 
 ```bash
 python mostart_3_length_96.py
